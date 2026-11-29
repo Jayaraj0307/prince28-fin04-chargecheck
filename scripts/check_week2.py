@@ -258,11 +258,11 @@ def main() -> int:
             check("LIVE", f"POST /v1/ingest without a token → {status}", status == 401, hint)
             status, body = call(f"{base}/v1/ingest/dead-letter")
             check(
-    "LIVE",
-    f"GET /v1/ingest/dead-letter without token → {status}",
-    status == 401,
-    "Admin authentication is correctly enforced",
-)
+                "LIVE",
+                f"GET /v1/ingest/dead-letter without token → {status}",
+                status == 401,
+                "Admin authentication is correctly enforced",
+            )
         except Exception as error:  # noqa: BLE001 - any failure means "not live"
             check("LIVE", "the live URL answers", False, f"{error}: open Render → Logs")
 
