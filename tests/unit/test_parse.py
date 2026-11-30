@@ -1,5 +1,5 @@
 """The parser, tested on small files the tests build themselves (no binary files in Git)."""
-
+import subprocess
 from pathlib import Path
 
 import pymupdf
@@ -213,3 +213,27 @@ def test_comments_inside_code_blocks_are_not_headings(tmp_path):
     found, _ = parse.headings_in(doc.pages[0].text)
     assert found == [(1, "Install"), (2, "Next steps")]
     assert doc.title == "Install"
+
+def test_scanned_pdf_uses_tesseract_psm4(tmp_path, monkeypatch):
+    pdf = tmp_path / "scan.pdf"
+    doc = pymupdf.open()
+    doc.new_page()
+    doc.save(pdf)
+    doc.close()
+
+    calls = []
+
+    def fake_run(command, **kwargs):
+        calls.append((command, kwargs))
+        return subprocess.CompletedProcess(
+            command, 0, stdout="Bank charges\nRTGS 25.00\n", stderr=""
+        )
+
+    monkeypatch.setattr(parse.subprocess, "run", fake_run)
+
+    result = parse.parse_pdf_ocr(pdf)
+
+    assert result.parser == "ocr-eng-psm4"
+    assert "RTGS 25.00" in result.pages[0].text
+    assert calls[0][0][-2:] == ["--psm", "4"]
+    assert calls[0][1]["timeout"] == 120
