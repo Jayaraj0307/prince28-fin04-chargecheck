@@ -160,6 +160,7 @@ class IngestItem(Base):
 
     job: Mapped[IngestJob] = relationship(back_populates="items")
 
+
 class Chunk(Base):
     """A searchable chunk extracted from a document."""
 
@@ -177,9 +178,7 @@ class Chunk(Base):
     kind: Mapped[str] = mapped_column(String(30), server_default="text")
     page_no: Mapped[int | None] = mapped_column(nullable=True)
     page_end: Mapped[int | None] = mapped_column(nullable=True)
-    headings: Mapped[list[Any]] = mapped_column(
-        JSONB, server_default=text("'[]'::jsonb")
-    )
+    headings: Mapped[list[Any]] = mapped_column(JSONB, server_default=text("'[]'::jsonb"))
     metadata_: Mapped[dict[str, Any]] = mapped_column(
         "metadata", JSONB, server_default=text("'{}'::jsonb")
     )
@@ -191,7 +190,9 @@ class Chunk(Base):
 
     __table_args__ = (
         UniqueConstraint(
-            "document_id", "strategy", "ordinal",
+            "document_id",
+            "strategy",
+            "ordinal",
             name="uq_chunks_document_strategy_ordinal",
         ),
         Index("ix_chunks_metadata_gin", "metadata", postgresql_using="gin"),

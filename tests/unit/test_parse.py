@@ -1,4 +1,5 @@
 """The parser, tested on small files the tests build themselves (no binary files in Git)."""
+
 import subprocess
 from pathlib import Path
 
@@ -213,6 +214,7 @@ def test_comments_inside_code_blocks_are_not_headings(tmp_path):
     found, _ = parse.headings_in(doc.pages[0].text)
     assert found == [(1, "Install"), (2, "Next steps")]
     assert doc.title == "Install"
+
 
 def test_scanned_pdf_uses_tesseract_psm4(tmp_path, monkeypatch):
     pdf = tmp_path / "scan.pdf"

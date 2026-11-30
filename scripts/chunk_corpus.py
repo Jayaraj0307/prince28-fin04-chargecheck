@@ -1,4 +1,3 @@
-
 """Create document chunks from pages already stored in PostgreSQL.
 
 Examples:
@@ -29,11 +28,7 @@ async def run(args: argparse.Namespace) -> int:
     counts = {"processed": 0, "skipped": 0, "chunks": 0}
     started = time.perf_counter()
 
-    strategies = (
-        ["fixed", "structure"]
-        if args.strategy == "both"
-        else [args.strategy]
-    )
+    strategies = ["fixed", "structure"] if args.strategy == "both" else [args.strategy]
 
     try:
         async with make_sessionmaker(engine)() as session:
@@ -63,18 +58,14 @@ async def run(args: argparse.Namespace) -> int:
                             headings=page.headings or [],
                             tables=0,
                         )
-                        for page in sorted(
-                            document.pages, key=lambda item: item.page_no
-                        )
+                        for page in sorted(document.pages, key=lambda item: item.page_no)
                     ],
                 )
 
                 repository = ChunkRepository(session)
 
                 for strategy in strategies:
-                    if not args.force and await repository.exists(
-                        document.id, strategy
-                    ):
+                    if not args.force and await repository.exists(document.id, strategy):
                         counts["skipped"] += 1
                         continue
 
@@ -85,9 +76,7 @@ async def run(args: argparse.Namespace) -> int:
                         chunk_overlap=args.chunk_overlap,
                     )
 
-                    saved = await repository.replace_for_document(
-                        document.id, strategy, chunks
-                    )
+                    saved = await repository.replace_for_document(document.id, strategy, chunks)
                     await session.commit()
                     counts["chunks"] += saved
 

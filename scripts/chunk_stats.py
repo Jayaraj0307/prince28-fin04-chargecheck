@@ -1,4 +1,3 @@
-
 """Summarize stored chunks by document and strategy."""
 
 import asyncio
@@ -70,10 +69,7 @@ async def main() -> None:
             )
 
             for chunk in smallest:
-                print(
-                    f"\nDocument={chunk.document_id} "
-                    f"tokens={chunk.tokens} kind={chunk.kind}"
-                )
+                print(f"\nDocument={chunk.document_id} tokens={chunk.tokens} kind={chunk.kind}")
                 print(chunk.text[:300].replace("\n", " "))
 
             print("\nDOCUMENT 13 STRUCTURE CHUNKS")
@@ -88,10 +84,7 @@ async def main() -> None:
             )
 
             for chunk in doc13:
-                print(
-                    f"\nordinal={chunk.ordinal} "
-                    f"tokens={chunk.tokens} kind={chunk.kind}"
-                )
+                print(f"\nordinal={chunk.ordinal} tokens={chunk.tokens} kind={chunk.kind}")
                 print(chunk.text[:500].replace("\n", " "))
 
     finally:

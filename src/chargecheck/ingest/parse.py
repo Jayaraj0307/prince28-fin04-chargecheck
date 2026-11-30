@@ -4,6 +4,7 @@ No database here: a file goes in, and either a ParsedDoc comes out or a ParseErr
 with a reason. Every page keeps its page number and the section path it starts in,
 because answers will cite "document, page, section".
 """
+
 import re
 import subprocess
 import tempfile
@@ -223,9 +224,7 @@ def parse_pdf_ocr(path: Path, language: str = "eng") -> ParsedDoc:
                         timeout=120,
                     )
                 except FileNotFoundError as exc:
-                    raise ParseError(
-                        "ocr_unavailable", "Tesseract is not installed"
-                    ) from exc
+                    raise ParseError("ocr_unavailable", "Tesseract is not installed") from exc
                 except subprocess.TimeoutExpired as exc:
                     raise ParseError(
                         "ocr_unavailable", f"Tesseract timed out on page {number}"
@@ -239,6 +238,8 @@ def parse_pdf_ocr(path: Path, language: str = "eng") -> ParsedDoc:
         doc.close()
 
     return finish(f"ocr-{language}-psm4", "pdf", "", texts)
+
+
 # ---------- PDF, parser 2: pypdf (pure Python, text only) ----------
 def parse_pdf_pypdf(path: Path) -> ParsedDoc:
     try:

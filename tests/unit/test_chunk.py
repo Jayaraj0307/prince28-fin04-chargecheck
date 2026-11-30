@@ -1,4 +1,3 @@
-
 from chargecheck.ingest.chunk import (
     chunk_document,
     fixed_chunks,
@@ -9,10 +8,7 @@ from chargecheck.ingest.parse import ParsedDoc, ParsedPage
 
 def make_doc(text: str, pages: int = 1) -> ParsedDoc:
     parts = text.split("\f")
-    parsed_pages = [
-        ParsedPage(i + 1, part, headings=["Fees"])
-        for i, part in enumerate(parts)
-    ]
+    parsed_pages = [ParsedPage(i + 1, part, headings=["Fees"]) for i, part in enumerate(parts)]
     return ParsedDoc("test", "text", "Test document", parsed_pages)
 
 
@@ -59,11 +55,7 @@ def test_structure_preserves_heading():
 
 
 def test_structure_preserves_table():
-    doc = make_doc(
-        "| Service | Charge |\n"
-        "|---|---|\n"
-        "| ATM | Rs 20 |"
-    )
+    doc = make_doc("| Service | Charge |\n|---|---|\n| ATM | Rs 20 |")
     chunks = structure_chunks(doc)
     assert any(chunk.kind == "table" for chunk in chunks)
 

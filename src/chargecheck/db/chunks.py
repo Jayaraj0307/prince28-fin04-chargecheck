@@ -1,4 +1,3 @@
-
 """Database operations for document chunks."""
 
 from sqlalchemy import delete, select

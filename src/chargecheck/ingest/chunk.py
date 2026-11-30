@@ -1,4 +1,3 @@
-
 """Create fixed-size and structure-aware chunks from parsed documents."""
 
 import hashlib
@@ -125,20 +124,10 @@ def _blocks(page: ParsedPage):
             continue
 
         heading = HEADING.match(line)
-        is_table = stripped.startswith("|") or bool(
-            TABLE_SEPARATOR.match(line)
-        )
+        is_table = stripped.startswith("|") or bool(TABLE_SEPARATOR.match(line))
         is_list = bool(re.match(r"^\s*(?:[-*+]|\d+[.)])\s+", line))
 
-        kind = (
-            "heading"
-            if heading
-            else "table"
-            if is_table
-            else "list"
-            if is_list
-            else "text"
-        )
+        kind = "heading" if heading else "table" if is_table else "list" if is_list else "text"
 
         if current and kind != current_kind:
             yield "\n".join(current), current_kind
@@ -233,9 +222,7 @@ def structure_chunks(
                 current_page = page.page_no
                 current_end = page.page_no
                 current_headings = list(page.headings)
-                current_kind = (
-                    "heading" if pending_headings and kind == "text" else kind
-                )
+                current_kind = "heading" if pending_headings and kind == "text" else kind
             else:
                 current_end = page.page_no
 
@@ -254,9 +241,7 @@ def structure_chunks(
         if not current:
             current_page = doc.pages[-1].page_no if doc.pages else 1
             current_end = current_page
-            current_headings = (
-                list(doc.pages[-1].headings) if doc.pages else []
-            )
+            current_headings = list(doc.pages[-1].headings) if doc.pages else []
             current_kind = "heading"
 
         current.append(trailing)

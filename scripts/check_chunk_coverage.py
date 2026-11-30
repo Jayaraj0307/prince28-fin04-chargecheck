@@ -1,4 +1,3 @@
-
 import asyncio
 
 from sqlalchemy import func, select
@@ -13,22 +12,14 @@ async def main():
 
     try:
         async with make_sessionmaker(engine)() as session:
-            documents = (
-                await session.scalars(
-                    select(Document).order_by(Document.id)
-                )
-            ).all()
+            documents = (await session.scalars(select(Document).order_by(Document.id))).all()
 
-            print(
-                "ID | TYPE | PAGES | FIXED | STRUCTURE | TITLE"
-            )
+            print("ID | TYPE | PAGES | FIXED | STRUCTURE | TITLE")
             print("-" * 100)
 
             for doc in documents:
                 pages = await session.scalar(
-                    select(func.count(Page.id)).where(
-                        Page.document_id == doc.id
-                    )
+                    select(func.count(Page.id)).where(Page.document_id == doc.id)
                 )
 
                 counts = {}
