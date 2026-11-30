@@ -6,6 +6,8 @@ because answers will cite "document, page, section".
 """
 
 import re
+import subprocess
+import tempfile
 import unicodedata
 from collections import Counter
 from dataclasses import dataclass, field
@@ -196,16 +198,46 @@ def parse_pdf_pymupdf(path: Path) -> ParsedDoc:
 
 
 def parse_pdf_ocr(path: Path, language: str = "eng") -> ParsedDoc:
-    """For scans: read the pixels with Tesseract, which must be installed. Seconds per page."""
+    """OCR scanned PDF pages with Tesseract using table-friendly PSM 4."""
     doc = _open_pdf(path)
     try:
-        texts = [
-            page.get_text(textpage=page.get_textpage_ocr(language=language, dpi=200, full=True))
-            for page in doc
-        ]
-    except Exception as exc:  # Tesseract or its language file is missing
-        raise ParseError("ocr_unavailable", str(exc)) from exc
-    return finish(f"ocr-{language}", "pdf", "", texts)
+        texts = []
+        with tempfile.TemporaryDirectory() as temp_dir:
+            for number, page in enumerate(doc, start=1):
+                image_path = Path(temp_dir) / f"page-{number:04d}.png"
+                page.get_pixmap(dpi=200).save(image_path)
+
+                try:
+                    result = subprocess.run(
+                        [
+                            "tesseract",
+                            str(image_path),
+                            "stdout",
+                            "-l",
+                            language,
+                            "--psm",
+                            "4",
+                        ],
+                        capture_output=True,
+                        text=True,
+                        check=True,
+                        timeout=120,
+                    )
+                except FileNotFoundError as exc:
+                    raise ParseError("ocr_unavailable", "Tesseract is not installed") from exc
+                except subprocess.TimeoutExpired as exc:
+                    raise ParseError(
+                        "ocr_unavailable", f"Tesseract timed out on page {number}"
+                    ) from exc
+                except subprocess.CalledProcessError as exc:
+                    detail = (exc.stderr or str(exc)).strip()
+                    raise ParseError("ocr_unavailable", detail) from exc
+
+                texts.append(result.stdout)
+    finally:
+        doc.close()
+
+    return finish(f"ocr-{language}-psm4", "pdf", "", texts)
 
 
 # ---------- PDF, parser 2: pypdf (pure Python, text only) ----------

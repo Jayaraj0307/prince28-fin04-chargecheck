@@ -44,6 +44,10 @@ class Settings(BaseSettings):
     ingest_rpm: float = 12.0
     ingest_job_timeout: int = 60
     ingest_max_tries: int = 3
+    # Document chunking (Day 11)
+    chunk_strategy: Literal["fixed", "structure"] = "structure"
+    chunk_tokens: int = 400
+    chunk_overlap: int = 60
 
     @field_validator("database_url")
     @classmethod
