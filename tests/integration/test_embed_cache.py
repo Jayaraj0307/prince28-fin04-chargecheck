@@ -1,4 +1,3 @@
-
 """The embedding cache in a real Postgres: every text is embedded once per model, never twice."""
 
 import hashlib
@@ -50,9 +49,7 @@ async def chunked(session, key: str, texts: list[str]) -> Document:
         )
         for i, text in enumerate(texts)
     ]
-    await ChunkRepository(session).replace_for_document(
-        document.id, "fixed", chunks
-    )
+    await ChunkRepository(session).replace_for_document(document.id, "fixed", chunks)
     return document
 
 
@@ -129,12 +126,8 @@ async def test_a_limit_and_a_single_document_are_respected_and_parents_are_skipp
     fake = FakeEmbedder()
 
     assert (await embed_chunks(session, fake, "fixed", limit=2))["embedded"] == 2
-    assert (
-        await embed_chunks(session, fake, "fixed", document_id=two.id)
-    )["embedded"] == 1
-    assert (
-        await embed_chunks(session, fake, "fixed", document_id=one.id)
-    )["embedded"] == 1
+    assert (await embed_chunks(session, fake, "fixed", document_id=two.id))["embedded"] == 1
+    assert (await embed_chunks(session, fake, "fixed", document_id=one.id))["embedded"] == 1
 
     assert await cached(session) == 4
     assert "a parent is context" not in " ".join(fake.texts)
