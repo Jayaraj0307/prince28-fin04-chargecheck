@@ -116,25 +116,25 @@ Measure lead time from merging a commit into `main` until the production smoke t
 - Note: the downloader completed before Ctrl+C, so an actual mid-download interruption was not verified.
 
 
-## D07 Â· Parser comparison
+## D07 Ã‚Â· Parser comparison
 
 <!-- parsers:start -->
 | File | Parsers (A / B) | Pages | A found | B found | Time (A / B) | Better, why |
 |---|---|---|---|---|---|---|
-| website-upload-modification-sept26-1c39be84.pdf | PyMuPDF / pypdf | - | FAILED: no_text_layer | FAILED: no_text_layer | 0.01 s / 0.02 s | Neither â€” both need OCR |
-| service-charges-e8565b80.html | trafilatura / strip tags | 16 | 125,455 chars, 2 headings, 0 tables | 158,004 chars, 4 headings, 0 tables | 0.58 s / 0.04 s | trafilatura â€” prefer structured extraction; verify content quality |
-| compendium-of-service-charges-new-55aed543.pdf | PyMuPDF / pypdf | 21 | 189,588 chars, 15 headings, 28 tables | 50,416 chars, 2 headings, 0 tables | 4.60 s / 0.51 s | PyMuPDF â€” 189,588 chars and 28 tables |
-| non-credit-and-non-forex-service-charges-6ab262f | trafilatura / strip tags | 8 | 37,175 chars, 1 headings, 0 tables | 49,805 chars, 1 headings, 0 tables | 0.22 s / 0.03 s | Strip tags â€” more extracted text; inspect quality |
-| 9b8f03ee-8845-de32-906b-df3dd5bb58e9-7cf2d229.pdf | PyMuPDF / pypdf | 28 | 83,427 chars, 12 headings, 54 tables | 46,049 chars, 3 headings, 0 tables | 3.69 s / 0.77 s | PyMuPDF â€” 83,427 chars and 54 tables |
-| axis-bank-easy-access-savings-account-mid-3058cd.pdf | PyMuPDF / pypdf | 2 | 10,285 chars, 3 headings, 2 tables | 7,256 chars, 1 headings, 0 tables | 0.44 s / 0.10 s | PyMuPDF â€” 10,285 chars and 2 tables |
-| soc-burgundy-8e822d49.pdf | PyMuPDF / pypdf | 3 | 4,519 chars, 24 headings, 4 tables | 3,633 chars, 0 headings, 0 tables | 0.52 s / 0.10 s | PyMuPDF â€” 4,519 chars, 24 headings and 4 tables |
-| digital-savings-account-in-person-kyc-ee44d92f.pdf | PyMuPDF / pypdf | 3 | 7,903 chars, 8 headings, 3 tables | 6,966 chars, 1 headings, 0 tables | 0.51 s / 0.05 s | PyMuPDF â€” 7,903 chars, 8 headings and 3 tables |
+| website-upload-modification-sept26-1c39be84.pdf | PyMuPDF / pypdf | - | FAILED: no_text_layer | FAILED: no_text_layer | 0.01 s / 0.02 s | Neither Ã¢â‚¬â€ both need OCR |
+| service-charges-e8565b80.html | trafilatura / strip tags | 16 | 125,455 chars, 2 headings, 0 tables | 158,004 chars, 4 headings, 0 tables | 0.58 s / 0.04 s | trafilatura Ã¢â‚¬â€ prefer structured extraction; verify content quality |
+| compendium-of-service-charges-new-55aed543.pdf | PyMuPDF / pypdf | 21 | 189,588 chars, 15 headings, 28 tables | 50,416 chars, 2 headings, 0 tables | 4.60 s / 0.51 s | PyMuPDF Ã¢â‚¬â€ 189,588 chars and 28 tables |
+| non-credit-and-non-forex-service-charges-6ab262f | trafilatura / strip tags | 8 | 37,175 chars, 1 headings, 0 tables | 49,805 chars, 1 headings, 0 tables | 0.22 s / 0.03 s | Strip tags Ã¢â‚¬â€ more extracted text; inspect quality |
+| 9b8f03ee-8845-de32-906b-df3dd5bb58e9-7cf2d229.pdf | PyMuPDF / pypdf | 28 | 83,427 chars, 12 headings, 54 tables | 46,049 chars, 3 headings, 0 tables | 3.69 s / 0.77 s | PyMuPDF Ã¢â‚¬â€ 83,427 chars and 54 tables |
+| axis-bank-easy-access-savings-account-mid-3058cd.pdf | PyMuPDF / pypdf | 2 | 10,285 chars, 3 headings, 2 tables | 7,256 chars, 1 headings, 0 tables | 0.44 s / 0.10 s | PyMuPDF Ã¢â‚¬â€ 10,285 chars and 2 tables |
+| soc-burgundy-8e822d49.pdf | PyMuPDF / pypdf | 3 | 4,519 chars, 24 headings, 4 tables | 3,633 chars, 0 headings, 0 tables | 0.52 s / 0.10 s | PyMuPDF Ã¢â‚¬â€ 4,519 chars, 24 headings and 4 tables |
+| digital-savings-account-in-person-kyc-ee44d92f.pdf | PyMuPDF / pypdf | 3 | 7,903 chars, 8 headings, 3 tables | 6,966 chars, 1 headings, 0 tables | 0.51 s / 0.05 s | PyMuPDF Ã¢â‚¬â€ 7,903 chars, 8 headings and 3 tables |
 <!-- parsers:end -->
 
 
-### D07 Â· Parsing my corpus
+### D07 Ã‚Â· Parsing my corpus
 
-- Files parsed: 8 Â· parsed successfully: 8 Â· failed: 0 Â· pages in Postgres: 98
+- Files parsed: 8 Ã‚Â· parsed successfully: 8 Ã‚Â· failed: 0 Ã‚Â· pages in Postgres: 98
 - Parsing coverage: 100% of the 8 downloaded documents
 
 ### Failures by reason
@@ -148,8 +148,8 @@ Measure lead time from merging a commit into `main` until the production smoke t
 ### What I saw when I read my parsed pages
 
 - A page where the heading path is right: Not confirmed yet; the five inspected pages had empty heading lists.
-- Something that came out wrong: Revision of Inland Service Charges, page 17 â€” OCR produced duplicated and merged text.
-- A table: Revision of Inland Service Charges, page 13 â€” extracted as loose text with pipe separators rather than a clean Markdown grid.
+- Something that came out wrong: Revision of Inland Service Charges, page 17 Ã¢â‚¬â€ OCR produced duplicated and merged text.
+- A table: Revision of Inland Service Charges, page 13 Ã¢â‚¬â€ extracted as loose text with pipe separators rather than a clean Markdown grid.
 
 ### My parser choice
 
@@ -245,7 +245,7 @@ One scanned PDF failed with `no_text_layer`. I installed Tesseract OCR and reran
 - Full test suite: 74 passed, 3 skipped.
 - Metadata extraction unit tests: 5 passed.
 - Local API filter checks passed.
-- Manual verification completed: 5/5 records (IDs 6�10). Corrected bank metadata for Canara Bank (ID 9) and Bank of Baroda (ID 8) directly in Neon.
+- Manual verification completed: 5/5 records (IDs 6–10). Corrected bank metadata for Canara Bank (ID 9) and Bank of Baroda (ID 8) directly in Neon.
 
 # D10 - Background Ingestion and Concurrency
 
@@ -320,9 +320,9 @@ The five-item concurrency test confirmed that all five items completed successfu
 
 ## Coverage Verification
 - Coverage script executed successfully.
-- Documents 6�14: 9 parsed documents.
+- Documents 6–14: 9 parsed documents.
 - All 9 documents have both fixed and structure-aware chunks.
-- Existing record entries IDs 1�5 have no parsed pages or chunks and are excluded from the current parsed corpus.
+- Existing record entries IDs 1–5 have no parsed pages or chunks and are excluded from the current parsed corpus.
 
 ## Strategy Decision
 I chose structure-aware chunking as the preferred strategy based on heading and table preservation in 10 manual spot checks. Fixed-size chunking remains available as an alternative baseline. Retrieval-quality benchmarking is future work.
@@ -338,3 +338,25 @@ I chose structure-aware chunking as the preferred strategy based on heading and 
 - Both chunking strategies: verified.
 - Coverage: verified for 9 parsed documents.
 - Manual spot checks: 10 completed.
+
+## D12 · Embedding models compared
+
+<!-- embeddings:start -->
+| Model @ size | Hit@5 | MRR | Vectors | MB | ms per question | Best score: answerable (median) | unanswerable (max) |
+|---|---|---|---|---|---|---|---|
+| local:BAAI/bge-small-en-v1.5 @ 384 | 56% | 0.42 | 460 | 0.7 | 50 | 0.80 | 0.77 |
+
+Rank of the first right chunk for every question (- = not in the top 20):
+
+| # | Question | local:BAAI/bge-small-en-v1.5 @ 384 |
+|---|---|---|
+| 1 | What is SBI's charge for cash withdrawal at another bank's ATM beyond  | 3 |
+| 2 | What is a Basic Savings Bank Deposit account and what are its free ser | 1 |
+| 3 | What is Indian Bank's charge for non-maintenance of minimum balance in | - |
+| 4 | Compare the documented SBI, Indian Bank and Axis savings-account charg | 4 |
+| 5 | What are the minimum-balance shortfall charges for Axis Easy Access sa | 10 |
+| 6 | What are the service charges listed in the South Indian Bank Compendiu | 1 |
+| 7 | What service charges are listed in Bank of Baroda's Interest Rates and | 9 |
+| 8 | What charges are listed in Canara Bank's Non-Credit and Non-Forex Serv | 1 |
+| 9 | How many cash withdrawals from a Union Bank savings account are free p | - |
+<!-- embeddings:end -->

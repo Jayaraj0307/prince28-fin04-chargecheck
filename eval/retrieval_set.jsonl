@@ -1,0 +1,11 @@
+
+{"q":"What is SBI's charge for cash withdrawal at another bank's ATM beyond the free limit?","expect":[{"doc":"sbi.co.in","page":15}]}
+{"q":"What is a Basic Savings Bank Deposit account and what are its free services?","expect":[{"doc":"sbi.co.in","page":19},{"doc":"sbi.co.in","page":20}]}
+{"q":"What is Indian Bank's charge for non-maintenance of minimum balance in a savings account?","expect":[{"doc":"indianbank","page":52}]}
+{"q":"Compare the documented SBI, Indian Bank and Axis savings-account charges for ATM withdrawals and minimum-balance requirements.","expect":[{"doc":"sbi.co.in","page":15},{"doc":"indianbank","page":52},{"doc":"axis.bank.in","page":2}]}
+{"q":"What are the minimum-balance shortfall charges for Axis Easy Access savings variants, and what is the Axis Burgundy debit-card annual fee?","expect":[{"doc":"axis.bank.in","page":2},{"doc":"axisbank.com","page":3}]}
+{"q":"What is my current account balance?","expect":[]}
+{"q":"What are the service charges listed in the South Indian Bank Compendium of Service Charges?","expect":[{"doc":"southindianbank","page":1}]}
+{"q":"What service charges are listed in Bank of Baroda's Interest Rates and Service Charges document?","expect":[{"doc":"bankofbaroda","page":1}]}
+{"q":"What charges are listed in Canara Bank's Non-Credit and Non-Forex Service Charges document?","expect":[{"doc":"canarabank","page":1}]}
+{"q":"How many cash withdrawals from a Union Bank savings account are free per month, and what happens beyond the free limit?","expect":[{"doc":"unionbankofindia","page":4}]}

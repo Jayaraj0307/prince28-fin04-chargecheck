@@ -11,13 +11,13 @@ WORKDIR /app
 COPY pyproject.toml uv.lock ./
 
 RUN --mount=type=cache,target=/root/.cache/uv \
-    uv sync --locked --no-install-project --no-dev
+    uv sync --locked --no-install-project --no-dev --group local
 
 COPY README.md ./
 COPY src ./src
 
 RUN --mount=type=cache,target=/root/.cache/uv \
-    uv sync --locked --no-dev --no-editable
+    uv sync --locked --no-dev --no-editable --group local
 
 # Stage 2: Runtime image
 FROM python:3.12-slim AS runtime
@@ -28,10 +28,13 @@ ENV GIT_SHA=${GIT_SHA}
 WORKDIR /app
 
 RUN apt-get update \
-    && apt-get install -y --no-install-recommends tesseract-ocr \
+    && apt-get install -y --no-install-recommends tesseract-ocr libgomp1 \
     && rm -rf /var/lib/apt/lists/*
 
-RUN groupadd --system app && useradd --system --gid app --home-dir /app app
+RUN groupadd --system app \
+    && useradd --system --gid app --create-home --home-dir /home/app app \
+    && mkdir -p /home/app/.cache \
+    && chown -R app:app /home/app
 
 COPY --from=builder --chown=app:app /app/.venv /app/.venv
 COPY --chown=app:app alembic.ini ./
@@ -42,6 +45,8 @@ COPY --chown=app:app prompts ./prompts
 COPY --chown=app:app src ./src
 
 ENV PATH="/app/.venv/bin:$PATH" \
+    HOME=/home/app \
+    HF_HOME=/home/app/.cache/huggingface \
     PYTHONUNBUFFERED=1 \
     PYTHONDONTWRITEBYTECODE=1 \
     APP_ENV=production
