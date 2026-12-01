@@ -1,4 +1,4 @@
-﻿# \# ChargeCheck - Database Verification
+# \# ChargeCheck - Database Verification
 
 #
 
@@ -116,25 +116,25 @@ Measure lead time from merging a commit into `main` until the production smoke t
 - Note: the downloader completed before Ctrl+C, so an actual mid-download interruption was not verified.
 
 
-## D07 Ã‚Â· Parser comparison
+## D07 Â· Parser comparison
 
 <!-- parsers:start -->
 | File | Parsers (A / B) | Pages | A found | B found | Time (A / B) | Better, why |
 |---|---|---|---|---|---|---|
-| website-upload-modification-sept26-1c39be84.pdf | PyMuPDF / pypdf | - | FAILED: no_text_layer | FAILED: no_text_layer | 0.01 s / 0.02 s | Neither Ã¢â‚¬â€ both need OCR |
-| service-charges-e8565b80.html | trafilatura / strip tags | 16 | 125,455 chars, 2 headings, 0 tables | 158,004 chars, 4 headings, 0 tables | 0.58 s / 0.04 s | trafilatura Ã¢â‚¬â€ prefer structured extraction; verify content quality |
-| compendium-of-service-charges-new-55aed543.pdf | PyMuPDF / pypdf | 21 | 189,588 chars, 15 headings, 28 tables | 50,416 chars, 2 headings, 0 tables | 4.60 s / 0.51 s | PyMuPDF Ã¢â‚¬â€ 189,588 chars and 28 tables |
-| non-credit-and-non-forex-service-charges-6ab262f | trafilatura / strip tags | 8 | 37,175 chars, 1 headings, 0 tables | 49,805 chars, 1 headings, 0 tables | 0.22 s / 0.03 s | Strip tags Ã¢â‚¬â€ more extracted text; inspect quality |
-| 9b8f03ee-8845-de32-906b-df3dd5bb58e9-7cf2d229.pdf | PyMuPDF / pypdf | 28 | 83,427 chars, 12 headings, 54 tables | 46,049 chars, 3 headings, 0 tables | 3.69 s / 0.77 s | PyMuPDF Ã¢â‚¬â€ 83,427 chars and 54 tables |
-| axis-bank-easy-access-savings-account-mid-3058cd.pdf | PyMuPDF / pypdf | 2 | 10,285 chars, 3 headings, 2 tables | 7,256 chars, 1 headings, 0 tables | 0.44 s / 0.10 s | PyMuPDF Ã¢â‚¬â€ 10,285 chars and 2 tables |
-| soc-burgundy-8e822d49.pdf | PyMuPDF / pypdf | 3 | 4,519 chars, 24 headings, 4 tables | 3,633 chars, 0 headings, 0 tables | 0.52 s / 0.10 s | PyMuPDF Ã¢â‚¬â€ 4,519 chars, 24 headings and 4 tables |
-| digital-savings-account-in-person-kyc-ee44d92f.pdf | PyMuPDF / pypdf | 3 | 7,903 chars, 8 headings, 3 tables | 6,966 chars, 1 headings, 0 tables | 0.51 s / 0.05 s | PyMuPDF Ã¢â‚¬â€ 7,903 chars, 8 headings and 3 tables |
+| website-upload-modification-sept26-1c39be84.pdf | PyMuPDF / pypdf | - | FAILED: no_text_layer | FAILED: no_text_layer | 0.01 s / 0.02 s | Neither â€” both need OCR |
+| service-charges-e8565b80.html | trafilatura / strip tags | 16 | 125,455 chars, 2 headings, 0 tables | 158,004 chars, 4 headings, 0 tables | 0.58 s / 0.04 s | trafilatura â€” prefer structured extraction; verify content quality |
+| compendium-of-service-charges-new-55aed543.pdf | PyMuPDF / pypdf | 21 | 189,588 chars, 15 headings, 28 tables | 50,416 chars, 2 headings, 0 tables | 4.60 s / 0.51 s | PyMuPDF â€” 189,588 chars and 28 tables |
+| non-credit-and-non-forex-service-charges-6ab262f | trafilatura / strip tags | 8 | 37,175 chars, 1 headings, 0 tables | 49,805 chars, 1 headings, 0 tables | 0.22 s / 0.03 s | Strip tags â€” more extracted text; inspect quality |
+| 9b8f03ee-8845-de32-906b-df3dd5bb58e9-7cf2d229.pdf | PyMuPDF / pypdf | 28 | 83,427 chars, 12 headings, 54 tables | 46,049 chars, 3 headings, 0 tables | 3.69 s / 0.77 s | PyMuPDF â€” 83,427 chars and 54 tables |
+| axis-bank-easy-access-savings-account-mid-3058cd.pdf | PyMuPDF / pypdf | 2 | 10,285 chars, 3 headings, 2 tables | 7,256 chars, 1 headings, 0 tables | 0.44 s / 0.10 s | PyMuPDF â€” 10,285 chars and 2 tables |
+| soc-burgundy-8e822d49.pdf | PyMuPDF / pypdf | 3 | 4,519 chars, 24 headings, 4 tables | 3,633 chars, 0 headings, 0 tables | 0.52 s / 0.10 s | PyMuPDF â€” 4,519 chars, 24 headings and 4 tables |
+| digital-savings-account-in-person-kyc-ee44d92f.pdf | PyMuPDF / pypdf | 3 | 7,903 chars, 8 headings, 3 tables | 6,966 chars, 1 headings, 0 tables | 0.51 s / 0.05 s | PyMuPDF â€” 7,903 chars, 8 headings and 3 tables |
 <!-- parsers:end -->
 
 
-### D07 Ã‚Â· Parsing my corpus
+### D07 Â· Parsing my corpus
 
-- Files parsed: 8 Ã‚Â· parsed successfully: 8 Ã‚Â· failed: 0 Ã‚Â· pages in Postgres: 98
+- Files parsed: 8 Â· parsed successfully: 8 Â· failed: 0 Â· pages in Postgres: 98
 - Parsing coverage: 100% of the 8 downloaded documents
 
 ### Failures by reason
@@ -148,8 +148,8 @@ Measure lead time from merging a commit into `main` until the production smoke t
 ### What I saw when I read my parsed pages
 
 - A page where the heading path is right: Not confirmed yet; the five inspected pages had empty heading lists.
-- Something that came out wrong: Revision of Inland Service Charges, page 17 Ã¢â‚¬â€ OCR produced duplicated and merged text.
-- A table: Revision of Inland Service Charges, page 13 Ã¢â‚¬â€ extracted as loose text with pipe separators rather than a clean Markdown grid.
+- Something that came out wrong: Revision of Inland Service Charges, page 17 â€” OCR produced duplicated and merged text.
+- A table: Revision of Inland Service Charges, page 13 â€” extracted as loose text with pipe separators rather than a clean Markdown grid.
 
 ### My parser choice
 
@@ -245,7 +245,7 @@ One scanned PDF failed with `no_text_layer`. I installed Tesseract OCR and reran
 - Full test suite: 74 passed, 3 skipped.
 - Metadata extraction unit tests: 5 passed.
 - Local API filter checks passed.
-- Manual verification completed: 5/5 records (IDs 6–10). Corrected bank metadata for Canara Bank (ID 9) and Bank of Baroda (ID 8) directly in Neon.
+- Manual verification completed: 5/5 records (IDs 6�10). Corrected bank metadata for Canara Bank (ID 9) and Bank of Baroda (ID 8) directly in Neon.
 
 # D10 - Background Ingestion and Concurrency
 
@@ -287,3 +287,54 @@ The five-item concurrency test confirmed that all five items completed successfu
 ## Remaining Tasks
 1. Deploy and test live ingestion on Render.
 2. Complete final Git commit, push, merge, and tag.
+
+# D11 - Document Chunking Strategies
+
+## Implementation
+- Implemented fixed-size chunking.
+- Implemented structure-aware chunking.
+- Added chunks database migration and chunk persistence.
+- Added chunk coverage validation script.
+- Both strategies executed against 9 parsed documents.
+
+## Chunk Statistics
+- Fixed-size chunks: 282.
+- Structure-aware chunks: 460.
+- Total chunks: 742.
+- Document-strategy groups: 18.
+- Maximum chunk size: 400 tokens.
+- All 9 parsed documents have chunks under both strategies.
+
+## Manual Spot Checks (10)
+
+1. Fixed, Document 6: Contents text retained.
+2. Structure, Document 6: Heading isolated correctly.
+3. Structure, Document 6: Service-charge table retained.
+4. Structure, Document 6: Long table continuation; possible duplication observed.
+5. Fixed, Document 8: GST and charge information retained.
+6. Structure, Document 8: Heading and introductory note retained.
+7. Structure, Document 8: Charge details retained.
+8. Structure, Document 8: Account and charge data retained, but dense.
+9. Fixed, Document 9: Cheque-book charges retained.
+10. Structure, Document 9: HTML navigation noise included.
+
+## Coverage Verification
+- Coverage script executed successfully.
+- Documents 6�14: 9 parsed documents.
+- All 9 documents have both fixed and structure-aware chunks.
+- Existing record entries IDs 1�5 have no parsed pages or chunks and are excluded from the current parsed corpus.
+
+## Strategy Decision
+I chose structure-aware chunking as the preferred strategy based on heading and table preservation in 10 manual spot checks. Fixed-size chunking remains available as an alternative baseline. Retrieval-quality benchmarking is future work.
+
+## Limitations and Observations
+- Some structure-aware chunks are extremely small, including one-token chunks in Document 13.
+- HTML navigation noise appears in Document 9.
+- Long tables may be split across chunks or contain duplicated continuation text.
+- Further refinement is needed to improve OCR-derived table quality and remove irrelevant HTML content.
+
+## Verification Summary
+- Chunk statistics: verified.
+- Both chunking strategies: verified.
+- Coverage: verified for 9 parsed documents.
+- Manual spot checks: 10 completed.
