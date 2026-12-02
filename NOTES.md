@@ -344,19 +344,20 @@ I chose structure-aware chunking as the preferred strategy based on heading and 
 <!-- embeddings:start -->
 | Model @ size | Hit@5 | MRR | Vectors | MB | ms per question | Best score: answerable (median) | unanswerable (max) |
 |---|---|---|---|---|---|---|---|
-| local:BAAI/bge-small-en-v1.5 @ 384 | 56% | 0.42 | 460 | 0.7 | 50 | 0.80 | 0.77 |
+| local:BAAI/bge-small-en-v1.5 @ 384 | 56% | 0.42 | 460 | 0.7 | 6 | 0.80 | 0.77 |
+| local:sentence-transformers/all-MiniLM-L6-v2 @ 384 | 33% | 0.27 | 460 | 0.7 | 45 | 0.67 | 0.64 |
 
 Rank of the first right chunk for every question (- = not in the top 20):
 
-| # | Question | local:BAAI/bge-small-en-v1.5 @ 384 |
-|---|---|---|
-| 1 | What is SBI's charge for cash withdrawal at another bank's ATM beyond  | 3 |
-| 2 | What is a Basic Savings Bank Deposit account and what are its free ser | 1 |
-| 3 | What is Indian Bank's charge for non-maintenance of minimum balance in | - |
-| 4 | Compare the documented SBI, Indian Bank and Axis savings-account charg | 4 |
-| 5 | What are the minimum-balance shortfall charges for Axis Easy Access sa | 10 |
-| 6 | What are the service charges listed in the South Indian Bank Compendiu | 1 |
-| 7 | What service charges are listed in Bank of Baroda's Interest Rates and | 9 |
-| 8 | What charges are listed in Canara Bank's Non-Credit and Non-Forex Serv | 1 |
-| 9 | How many cash withdrawals from a Union Bank savings account are free p | - |
+| # | Question | local:BAAI/bge-small-en-v1.5 @ 384 | local:sentence-transformers/all-MiniLM-L6-v2 @ 384 |
+|---|---|---|---|
+| 1 | What is SBI's charge for cash withdrawal at another bank's ATM beyond  | 3 | 14 |
+| 2 | What is a Basic Savings Bank Deposit account and what are its free ser | 1 | 1 |
+| 3 | What is Indian Bank's charge for non-maintenance of minimum balance in | - | - |
+| 4 | Compare the documented SBI, Indian Bank and Axis savings-account charg | 4 | 4 |
+| 5 | What are the minimum-balance shortfall charges for Axis Easy Access sa | 10 | - |
+| 6 | What are the service charges listed in the South Indian Bank Compendiu | 1 | - |
+| 7 | What service charges are listed in Bank of Baroda's Interest Rates and | 9 | 18 |
+| 8 | What charges are listed in Canara Bank's Non-Credit and Non-Forex Serv | 1 | 1 |
+| 9 | How many cash withdrawals from a Union Bank savings account are free p | - | 20 |
 <!-- embeddings:end -->
