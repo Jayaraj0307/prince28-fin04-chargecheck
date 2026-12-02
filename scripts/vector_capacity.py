@@ -1,4 +1,3 @@
-
 """Estimate vector storage at full corpus size using measured chunk counts.
 
 Examples:
@@ -38,34 +37,19 @@ async def measure(session, strategy: str) -> dict:
         Chunk.kind != "parent",
     )
 
-    chunks = (
-        await session.scalar(
-            select(func.count()).select_from(Chunk).where(*kept)
-        )
-        or 0
-    )
+    chunks = await session.scalar(select(func.count()).select_from(Chunk).where(*kept)) or 0
 
-    tokens = (
-        await session.scalar(
-            select(func.sum(Chunk.tokens)).where(*kept)
-        )
-        or 0
-    )
+    tokens = await session.scalar(select(func.sum(Chunk.tokens)).where(*kept)) or 0
 
     files = (
-        await session.scalar(
-            select(func.count(func.distinct(Chunk.document_id))).where(*kept)
-        )
-        or 0
+        await session.scalar(select(func.count(func.distinct(Chunk.document_id))).where(*kept)) or 0
     )
 
     chunked = select(Chunk.document_id).where(*kept)
 
     pages = (
         await session.scalar(
-            select(func.count())
-            .select_from(Page)
-            .where(Page.document_id.in_(chunked))
+            select(func.count()).select_from(Page).where(Page.document_id.in_(chunked))
         )
         or 0
     )
@@ -91,12 +75,8 @@ def block(
     tokens_per_chunk = now["tokens"] / max(1, now["chunks"])
     projected_tokens = tokens_per_chunk * projected_chunks
 
-    current_api_cost = (
-        now["tokens"] / 1e6 * USD_PER_MILLION_TOKENS * usd_inr
-    )
-    projected_api_cost = (
-        projected_tokens / 1e6 * USD_PER_MILLION_TOKENS * usd_inr
-    )
+    current_api_cost = now["tokens"] / 1e6 * USD_PER_MILLION_TOKENS * usd_inr
+    projected_api_cost = projected_tokens / 1e6 * USD_PER_MILLION_TOKENS * usd_inr
 
     lines = [
         f"Measured today: {now['chunks']:,} chunks from "
@@ -105,10 +85,7 @@ def block(
         "",
         f"| | Today | Full target ({full:,} {unit}) |",
         "|---|---:|---:|",
-        (
-            f"| Chunks | {now['chunks']:,} "
-            f"| {projected_chunks:,.0f} |"
-        ),
+        (f"| Chunks | {now['chunks']:,} | {projected_chunks:,.0f} |"),
         (
             f"| Vectors at {dims} dimensions | "
             f"{megabytes(now['chunks'], dims):.1f} MB "
@@ -146,11 +123,7 @@ def block(
 
 
 def write(path: Path, text_block: str) -> None:
-    text = (
-        path.read_text(encoding="utf-8")
-        if path.exists()
-        else "# Capacity\n"
-    )
+    text = path.read_text(encoding="utf-8") if path.exists() else "# Capacity\n"
 
     body = f"{START}\n{text_block}\n{END}"
 
@@ -160,10 +133,7 @@ def write(path: Path, text_block: str) -> None:
 
         text = text[:start_index] + body + text[end_index:]
     else:
-        text = (
-            text.rstrip("\n")
-            + f"\n\n## Vectors (Day 12)\n\n{body}\n"
-        )
+        text = text.rstrip("\n") + f"\n\n## Vectors (Day 12)\n\n{body}\n"
 
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(text, encoding="utf-8")
@@ -173,9 +143,7 @@ async def main_async(args: argparse.Namespace) -> int:
     settings = get_settings()
 
     unit, full = (
-        ("pages", args.full_pages)
-        if args.full_pages is not None
-        else ("files", args.full_files)
+        ("pages", args.full_pages) if args.full_pages is not None else ("files", args.full_files)
     )
 
     # Use the explicitly requested dimensions, otherwise configured default.
