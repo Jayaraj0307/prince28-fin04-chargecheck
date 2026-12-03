@@ -1,4 +1,4 @@
-# \# ChargeCheck - Database Verification
+﻿# \# ChargeCheck - Database Verification
 
 #
 
@@ -324,9 +324,6 @@ The five-item concurrency test confirmed that all five items completed successfu
 - All 9 documents have both fixed and structure-aware chunks.
 - Existing record entries IDs 1–5 have no parsed pages or chunks and are excluded from the current parsed corpus.
 
-## Strategy Decision
-I chose structure-aware chunking as the preferred strategy based on heading and table preservation in 10 manual spot checks. Fixed-size chunking remains available as an alternative baseline. Retrieval-quality benchmarking is future work.
-
 ## Limitations and Observations
 - Some structure-aware chunks are extremely small, including one-token chunks in Document 13.
 - HTML navigation noise appears in Document 9.
@@ -338,6 +335,44 @@ I chose structure-aware chunking as the preferred strategy based on heading and 
 - Both chunking strategies: verified.
 - Coverage: verified for 9 parsed documents.
 - Manual spot checks: 10 completed.
+
+### Chunk Histogram and Distribution
+
+Command: `uv run python scripts/chunk_stats.py`
+
+Total chunks: 742 across 18 document-strategy groups.
+
+| Document ID | Fixed chunks | Structure-aware chunks |
+|---:|---:|---:|
+| 6 | 71 | 82 |
+| 7 | 29 | 67 |
+| 8 | 62 | 70 |
+| 9 | 26 | 44 |
+| 10 | 4 | 9 |
+| 11 | 4 | 7 |
+| 12 | 2 | 5 |
+| 13 | 13 | 94 |
+| 14 | 71 | 82 |
+| **Total** | **282** | **460** |
+
+Token distribution observations:
+- Fixed-size average chunk sizes were approximately 322–398 tokens.
+- Structure-aware average chunk sizes varied from 47.4–299.3 tokens.
+- Maximum observed chunk size: 400 tokens.
+- Smallest structure-aware chunks: 1 token, observed in Document 13.
+- Document 13 generated 94 structure-aware chunks because of fragmented table extraction.
+
+### Strategy Decision
+
+I chose structure-aware chunking as the preferred retrieval strategy because it preserves document headings and meaningful table boundaries, producing more semantically focused chunks. However, Document 13 demonstrates that noisy PDF table extraction can create very small fragments. These require further cleanup or filtering before production retrieval. Fixed-size chunking remains the baseline for comparison.
+
+### Execution Evidence
+
+- Chunking executed for both fixed-size and structure-aware strategies.
+- 9 parsed documents covered by both strategies.
+- Chunk coverage validation implemented.
+- Statistics generated using `uv run python scripts/chunk_stats.py`.
+- Total verified chunks: 742.
 
 ## D12 · Embedding models compared
 
