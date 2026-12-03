@@ -137,15 +137,15 @@ At approximately 25,000 pages:
 ## Vectors (Day 12)
 
 <!-- vectors:start -->
-Day 12 measurement: 460 chunks from 119 represented pages = 3.9 chunks per page, 95,215 tokens. This is a separate snapshot from the production baseline above.
+Measured today: 460 chunks from 119 pages = 3.9 chunks per page, 95,215 tokens.
 
-| | Today | Full target (3,000 pages) |
+| | Today | Full target (2,500 pages) |
 |---|---:|---:|
-| Chunks | 460 | 11,597 |
-| Vectors at 384 dimensions | 0.7 MB | 17.8 MB |
-| Vectors at 3072 dimensions | 5.7 MB | 142.5 MB |
-| Vectors at 256 dimensions | 0.5 MB | 11.9 MB |
-| Hypothetical Gemini API embedding cost (not local BGE cost) | Rs 1.36 | Rs 34.21 |
+| Chunks | 460 | 9,664 |
+| Vectors at 384 dimensions | 0.7 MB | 14.8 MB |
+| Vectors at 3072 dimensions | 5.7 MB | 118.7 MB |
+| Vectors at 256 dimensions | 0.5 MB | 9.9 MB |
+| Hypothetical Gemini API embedding cost (not local BGE cost) | Rs 1.36 | Rs 28.50 |
 
 Rule: raw vector storage = chunks x dimensions x 4 bytes (float32). Allow approximately the same again for index overhead; this is an estimate, not an exact measurement.
 For 1,000,000 chunks at 384 dimensions: 1.54 GB of raw vectors.
